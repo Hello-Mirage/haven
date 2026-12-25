@@ -89,22 +89,22 @@ export function BlackBlocksView() {
           : 'grid-cols-10 sm:grid-cols-16 md:grid-cols-20'
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end sm:gap-6">
         <div>
-          <span className="font-hand text-[26px] font-semibold text-[#5C5C58]">
+          <span className="font-hand text-[22px] font-semibold text-[#5C5C58] sm:text-[26px]">
             For solo devs &amp; small founders
           </span>
-          <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px]">
+          <h1 className="text-[34px] leading-[1.08] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px] sm:leading-[1.05]">
             Blocks{' '}
-            <span className="inline-block -rotate-1 rounded-2xl bg-[#C4F041] px-3 py-0.5 text-[32px] sm:text-[42px]">
+            <span className="inline-block -rotate-1 rounded-xl bg-[#C4F041] px-2.5 py-0.5 text-[24px] sm:rounded-2xl sm:px-3 sm:text-[42px]">
               10–200
             </span>
           </h1>
         </div>
 
-        <div className="inline-flex rounded-full bg-white p-1 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+        <div className="inline-flex self-start rounded-full bg-white p-1 shadow-[0_2px_12px_rgba(0,0,0,0.04)] sm:self-auto">
           <button
             onClick={() => setAnnual(false)}
             className={`rounded-full px-4 py-2 text-[13px] font-semibold transition ${
@@ -124,15 +124,15 @@ export function BlackBlocksView() {
         </div>
       </div>
 
-      {/* Presets */}
-      <div className="mt-8 flex flex-wrap gap-2.5">
+      {/* Presets — smooth horizontal strip on mobile */}
+      <div className="no-scrollbar -mx-4 mt-7 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:gap-2.5 sm:px-0">
         {BLACK_BLOCK_PRESETS.map((preset) => {
           const active = activePresetId === preset.id
           return (
             <button
               key={preset.id}
               onClick={() => handlePreset(preset.id)}
-              className={`rounded-full px-4 py-2 text-[13px] font-semibold transition ${
+              className={`shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold transition ${
                 active
                   ? 'bg-[#111111] text-white'
                   : 'bg-white text-[#5C5C58] hover:text-[#111111]'
@@ -326,7 +326,7 @@ export function BlackBlocksView() {
       {/* Modal */}
       {deployOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[32px] bg-white p-8 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[28px] bg-white p-6 shadow-2xl sm:rounded-[32px] sm:p-8">
             <div className="flex items-start justify-between">
               <div>
                 <div className="font-mono text-[11px] text-[#5C5C58] uppercase">

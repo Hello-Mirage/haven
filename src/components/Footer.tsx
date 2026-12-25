@@ -6,8 +6,8 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="px-4 pt-4 pb-10 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 rounded-[32px] bg-white px-8 py-10 sm:flex-row sm:items-center sm:px-10">
+    <footer className="px-4 pt-4 pb-8 sm:px-6 sm:pb-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[28px] bg-white px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:rounded-[32px] sm:px-10 sm:py-10">
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111111]">
             <span className="h-3 w-3 rounded-[3px] bg-[#C4F041]" />

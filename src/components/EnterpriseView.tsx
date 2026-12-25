@@ -94,26 +94,26 @@ export function EnterpriseView({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
       <div>
-        <span className="font-hand text-[26px] font-semibold text-[#5C5C58]">
+        <span className="font-hand text-[22px] font-semibold text-[#5C5C58] sm:text-[26px]">
           Corporate &amp; enterprise staffing
         </span>
-        <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px]">
+        <h1 className="text-[34px] leading-[1.08] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px] sm:leading-[1.05]">
           Bulk &amp; Individual{' '}
-          <span className="inline-block rotate-1 rounded-2xl bg-[#7EC8FF] px-3 py-0.5 text-[32px] sm:text-[42px]">
+          <span className="inline-block rotate-1 rounded-xl bg-[#7EC8FF] px-2.5 py-0.5 text-[26px] sm:rounded-2xl sm:px-3 sm:text-[42px]">
             Orders
           </span>
         </h1>
       </div>
 
-      {/* Quick Presets */}
-      <div className="mt-7 flex flex-wrap gap-2.5">
+      {/* Quick Presets — horizontal strip on mobile */}
+      <div className="no-scrollbar -mx-4 mt-7 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:px-0">
         {ENTERPRISE_PRESETS.map((preset) => (
           <button
             key={preset.id}
             onClick={() => applyPreset(preset.id)}
-            className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition hover:bg-[#C4F041]"
+            className="shrink-0 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#111111] shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition hover:bg-[#C4F041]"
           >
             {preset.name}
           </button>
@@ -123,7 +123,7 @@ export function EnterpriseView({
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {/* Bulk mix card */}
-          <div className="rounded-[32px] bg-white p-6 sm:p-8">
+          <div className="rounded-[24px] bg-white p-5 sm:rounded-[32px] sm:p-8">
             <div className="flex items-center justify-between">
               <h2 className="text-[20px] font-bold">Custom domain mix</h2>
               <button
@@ -198,7 +198,7 @@ export function EnterpriseView({
           </div>
 
           {/* Pinned individuals */}
-          <div className="rounded-[32px] bg-white p-6 sm:p-8">
+          <div className="rounded-[24px] bg-white p-5 sm:rounded-[32px] sm:p-8">
             <div className="flex items-center justify-between">
               <h2 className="text-[18px] font-bold">
                 Pinned from Bench ({pinnedSpecialists.length})
@@ -238,7 +238,7 @@ export function EnterpriseView({
           </div>
 
           {/* Premium Personal Re-Vetting Card */}
-          <label className="flex cursor-pointer items-start gap-4 rounded-[32px] bg-[#FF8A4C] p-6 text-[#111111] sm:p-7">
+          <label className="flex cursor-pointer items-start gap-3.5 rounded-[24px] bg-[#FF8A4C] p-5 text-[#111111] sm:gap-4 sm:rounded-[32px] sm:p-7">
             <input
               type="checkbox"
               checked={personalRevetting}
@@ -263,7 +263,7 @@ export function EnterpriseView({
 
         {/* Sticky Order Card */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-[32px] bg-[#111111] p-7 text-white shadow-[0_24px_60px_rgba(0,0,0,0.16)]">
+          <div className="rounded-[24px] bg-[#111111] p-6 text-white shadow-[0_24px_60px_rgba(0,0,0,0.16)] sm:rounded-[32px] sm:p-7 lg:sticky lg:top-24">
             {submittedRef ? (
               <div className="space-y-4">
                 <span className="rounded-full bg-[#C4F041] px-3 py-1 font-mono text-[11px] font-bold text-[#111111]">

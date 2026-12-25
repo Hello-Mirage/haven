@@ -37,33 +37,33 @@ export function BenchView({
   }, [specialists, domainFilter, search])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
         <div>
-          <span className="font-hand text-[26px] font-semibold text-[#5C5C58]">
+          <span className="font-hand text-[22px] font-semibold text-[#5C5C58] sm:text-[26px]">
             Verified &amp; ready to deploy
           </span>
-          <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px]">
+          <h1 className="text-[34px] leading-[1.08] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px] sm:leading-[1.05]">
             The Bench
           </h1>
         </div>
         {selectedOrderIds.length > 0 && (
           <button
             onClick={onGoToEnterprise}
-            className="rounded-full bg-[#111111] px-5 py-2.5 text-[13px] font-semibold text-white"
+            className="self-start rounded-full bg-[#111111] px-5 py-2.5 text-[13px] font-semibold text-white sm:self-auto"
           >
             {selectedOrderIds.length} pinned to Order →
           </button>
         )}
       </div>
 
-      {/* Filters */}
-      <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
+      {/* Filters — horizontal scroll pills on mobile */}
+      <div className="mt-7 flex flex-col gap-4 sm:mt-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           <button
             onClick={() => setDomainFilter('all')}
-            className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${
+            className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${
               domainFilter === 'all'
                 ? 'bg-[#111111] text-white'
                 : 'bg-white text-[#5C5C58] hover:text-[#111111]'
@@ -75,7 +75,7 @@ export function BenchView({
             <button
               key={domain.id}
               onClick={() => setDomainFilter(domain.id)}
-              className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${
+              className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${
                 domainFilter === domain.id
                   ? 'bg-[#111111] text-white'
                   : 'bg-white text-[#5C5C58] hover:text-[#111111]'
@@ -169,7 +169,7 @@ export function BenchView({
       {/* Dossier Modal */}
       {dossierSpecialist && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[32px] bg-white p-8 shadow-2xl">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[28px] bg-white p-6 shadow-2xl sm:rounded-[32px] sm:p-8">
             <div className="flex items-start justify-between">
               <div>
                 <span className="rounded-full bg-[#C4F041] px-3 py-1 font-mono text-[10px] font-bold text-[#111111]">

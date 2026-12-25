@@ -217,21 +217,21 @@ export function ApplyView({ onAddSpecialistToBench, onViewBench }: ApplyViewProp
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
       <div className="text-center">
-        <span className="font-hand text-[26px] font-semibold text-[#5C5C58]">
+        <span className="font-hand text-[22px] font-semibold text-[#5C5C58] sm:text-[26px]">
           AI resume check + interview
         </span>
-        <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px]">
+        <h1 className="text-[34px] leading-[1.08] font-extrabold tracking-[-0.035em] text-[#111111] sm:text-[54px] sm:leading-[1.05]">
           Join{' '}
-          <span className="inline-block -rotate-1 rounded-2xl bg-[#C4F041] px-3 py-0.5 text-[34px] sm:text-[44px]">
+          <span className="inline-block -rotate-1 rounded-xl bg-[#C4F041] px-2.5 py-0.5 text-[28px] sm:rounded-2xl sm:px-3 sm:text-[44px]">
             The Bench
           </span>
         </h1>
       </div>
 
       {/* Step pills */}
-      <div className="mt-8 flex justify-center gap-2">
+      <div className="mt-7 flex flex-wrap justify-center gap-1.5 sm:mt-8 sm:gap-2">
         {[
           { label: '01 Resume', active: stage === 'resume' || stage === 'scanning' || stage === 'resume-result' },
           { label: '02 Interview', active: stage === 'interview' },
@@ -239,7 +239,7 @@ export function ApplyView({ onAddSpecialistToBench, onViewBench }: ApplyViewProp
         ].map((step) => (
           <span
             key={step.label}
-            className={`rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold ${
+            className={`rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold sm:px-4 sm:text-[11px] ${
               step.active ? 'bg-[#111111] text-white' : 'bg-white text-[#7A7A73]'
             }`}
           >
@@ -251,7 +251,7 @@ export function ApplyView({ onAddSpecialistToBench, onViewBench }: ApplyViewProp
       {stage === 'resume' && (
         <form
           onSubmit={startResumeScan}
-          className="mt-8 space-y-6 rounded-[32px] bg-white p-6 sm:p-8"
+          className="mt-7 space-y-5 rounded-[24px] bg-white p-5 sm:mt-8 sm:space-y-6 sm:rounded-[32px] sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[20px] font-bold">Drop your resume</h2>
@@ -265,13 +265,13 @@ export function ApplyView({ onAddSpecialistToBench, onViewBench }: ApplyViewProp
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="no-scrollbar -mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
             {DOMAINS.map((d) => (
               <button
                 key={d.id}
                 type="button"
                 onClick={() => setDomain(d.id)}
-                className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
                   domain === d.id
                     ? 'bg-[#111111] text-white'
                     : 'bg-[#F0F0EE] text-[#5C5C58] hover:text-[#111111]'
